@@ -45,27 +45,22 @@ jobs:
 
       - name: Export MOTO LIFE Android APK
         run: |
-          if [ -f "godot_project/project.godot" ]; then
-            PROJ_DIR="godot_project"
-          elif [ -f "moto_life_v1_0_0_release/project.godot" ]; then
-            PROJ_DIR="moto_life_v1_0_0_release"
-          elif [ -f "project.godot" ]; then
-            PROJ_DIR="."
-          else
+          FOUND_PROJ="$(find . -maxdepth 4 -name 'project.godot' -print -quit)"
+          if [ -z "${FOUND_PROJ}" ]; then
             echo "Could not find project.godot" && exit 1
           fi
+          PROJ_DIR="$(dirname "${FOUND_PROJ}")"
+          echo "Using Godot project directory: ${PROJ_DIR}"
           mkdir -p "${PROJ_DIR}/build"
           cd "${PROJ_DIR}"
           /tmp/godot/Godot_v4.3-stable_linux.x86_64 --headless --import --quit || true
           /tmp/godot/Godot_v4.3-stable_linux.x86_64 --headless --export-debug "Android" "build/moto_life_v1_0_0_tester.apk"
-          ls -lh build/moto_life_v1_0_0_tester.apk
+          cp "build/moto_life_v1_0_0_tester.apk" "${GITHUB_WORKSPACE}/moto_life_v1_0_0_tester.apk"
+          ls -lh "${GITHUB_WORKSPACE}/moto_life_v1_0_0_tester.apk"
 
       - name: Upload Downloadable APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: moto-life-android-apk
-          path: |
-            godot_project/build/moto_life_v1_0_0_tester.apk
-            moto_life_v1_0_0_release/build/moto_life_v1_0_0_tester.apk
-            build/moto_life_v1_0_0_tester.apk
+          path: moto_life_v1_0_0_tester.apk
           if-no-files-found: error
