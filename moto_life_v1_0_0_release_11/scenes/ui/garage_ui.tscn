@@ -1,0 +1,382 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/garage_ui.gd" id="1_gui"]
+
+[node name="GarageUI" type="CanvasLayer"]
+script = ExtResource("1_gui")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 60.0
+grow_horizontal = 2
+theme_override_constants/separation = 8
+
+[node name="BikeOption" type="OptionButton" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(204, 44)
+layout_mode = 2
+
+[node name="MCBalanceLabel" type="Label" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "150000 MC"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="RevEngineBtn" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 44)
+layout_mode = 2
+text = "REV"
+
+[node name="DragRaceBtn" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(82, 44)
+layout_mode = 2
+text = "DRAG"
+
+[node name="MotocrossBtn" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+text = "MOTOCROSS"
+
+[node name="CircuitGPBtn" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+text = "CIRCUIT GP"
+
+[node name="TestRideBtn" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 44)
+layout_mode = 2
+text = "TEST RIDE"
+
+[node name="SpecsPanel" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -215.0
+offset_right = 310.0
+offset_bottom = 175.0
+grow_vertical = 2
+
+[node name="SpecsVBox" type="VBoxContainer" parent="RootControl/SpecsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpecsTitle" type="Label" parent="RootControl/SpecsPanel/SpecsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Stock vs. Modified Specs"
+
+[node name="SpecsCompareText" type="RichTextLabel" parent="RootControl/SpecsPanel/SpecsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Loading..."
+
+[node name="BodyStageRow" type="HBoxContainer" parent="RootControl/SpecsPanel/SpecsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StageFullBtn" type="Button" parent="RootControl/SpecsPanel/SpecsVBox/BodyStageRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Full"
+
+[node name="StagePartialBtn" type="Button" parent="RootControl/SpecsPanel/SpecsVBox/BodyStageRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Partial"
+
+[node name="StageStrippedBtn" type="Button" parent="RootControl/SpecsPanel/SpecsVBox/BodyStageRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Stripped"
+
+[node name="CameraToolsRow" type="HBoxContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -56.0
+offset_right = 310.0
+offset_bottom = -14.0
+grow_vertical = 0
+theme_override_constants/separation = 8
+
+[node name="ZoomInBtn" type="Button" parent="RootControl/CameraToolsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Zoom +"
+
+[node name="ZoomOutBtn" type="Button" parent="RootControl/CameraToolsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Zoom -"
+
+[node name="ResetCamBtn" type="Button" parent="RootControl/CameraToolsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Reset View"
+
+[node name="WorkshopPanel" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = 72.0
+offset_right = -16.0
+offset_bottom = -14.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="WorkshopVBox" type="VBoxContainer" parent="RootControl/WorkshopPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ModeTabs" type="HBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TabPartsBtn" type="Button" parent="RootControl/WorkshopPanel/WorkshopVBox/ModeTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Parts & Engine"
+
+[node name="TabPaintBtn" type="Button" parent="RootControl/WorkshopPanel/WorkshopVBox/ModeTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Paint & Livery"
+
+[node name="TabPresetsBtn" type="Button" parent="RootControl/WorkshopPanel/WorkshopVBox/ModeTabs"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Builds & Tuning"
+
+[node name="SlotBarRow" type="HBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SlotPrevBtn" type="Button" parent="RootControl/WorkshopPanel/WorkshopVBox/SlotBarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 46)
+layout_mode = 2
+text = "◀"
+
+[node name="SlotScroll" type="ScrollContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/SlotBarRow"]
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+scroll_deadzone = 12
+vertical_scroll_mode = 0
+
+[node name="SlotButtonsBox" type="HBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/SlotBarRow/SlotScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SlotNextBtn" type="Button" parent="RootControl/WorkshopPanel/WorkshopVBox/SlotBarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(36, 46)
+layout_mode = 2
+text = "▶"
+
+[node name="PartsScroll" type="ScrollContainer" parent="RootControl/WorkshopPanel/WorkshopVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+scroll_deadzone = 12
+horizontal_scroll_mode = 0
+
+[node name="PartsListBox" type="VBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/PartsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="PaintPanel" type="VBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="PrimaryLabel" type="Label" parent="RootControl/WorkshopPanel/WorkshopVBox/PaintPanel"]
+layout_mode = 2
+text = "Primary Body Color"
+
+[node name="PrimarySwatchBox" type="HBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/PaintPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="AccentLabel" type="Label" parent="RootControl/WorkshopPanel/WorkshopVBox/PaintPanel"]
+layout_mode = 2
+text = "Secondary / Livery Color"
+
+[node name="AccentSwatchBox" type="HBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/PaintPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RimLabel" type="Label" parent="RootControl/WorkshopPanel/WorkshopVBox/PaintPanel"]
+layout_mode = 2
+text = "Wheel / Rim Finish"
+
+[node name="RimSwatchBox" type="HBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/PaintPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LiveryLabel" type="Label" parent="RootControl/WorkshopPanel/WorkshopVBox/PaintPanel"]
+layout_mode = 2
+text = "Livery / Decal Pattern"
+
+[node name="LiveryOption" type="OptionButton" parent="RootControl/WorkshopPanel/WorkshopVBox/PaintPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+
+[node name="PresetsPanel" type="VBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="ModeLabel" type="Label" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel"]
+layout_mode = 2
+text = "Discipline Quick Presets (Uses Owned Parts)"
+
+[node name="ModeButtons" type="HBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PresetDragBtn" type="Button" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel/ModeButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Drag Setup"
+
+[node name="PresetMXBtn" type="Button" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel/ModeButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Motocross"
+
+[node name="PresetCircuitBtn" type="Button" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel/ModeButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Circuit GP"
+
+[node name="SaveRow" type="HBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PresetNameInput" type="LineEdit" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel/SaveRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Build name (e.g. 201M Sunmori)..."
+
+[node name="SavePresetBtn" type="Button" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel/SaveRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 42)
+layout_mode = 2
+text = "Save Build"
+
+[node name="SavedTitle" type="Label" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel"]
+layout_mode = 2
+text = "Saved Custom Configurations"
+
+[node name="SavedPresetsScroll" type="ScrollContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+scroll_deadzone = 12
+horizontal_scroll_mode = 0
+
+[node name="SavedPresetsBox" type="VBoxContainer" parent="RootControl/WorkshopPanel/WorkshopVBox/PresetsPanel/SavedPresetsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
+
+[node name="WarningBanner" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 74.0
+offset_right = 260.0
+offset_bottom = 148.0
+grow_horizontal = 2
+
+[node name="WarnHBox" type="HBoxContainer" parent="RootControl/WarningBanner"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="WarningLabel" type="Label" parent="RootControl/WarningBanner/WarnHBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Compatibility warning"
+autowrap_mode = 3
+
+[node name="CloseWarningBtn" type="Button" parent="RootControl/WarningBanner/WarnHBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 38)
+layout_mode = 2
+text = "OK"
+
+[node name="PurchaseConfirmDialog" type="ConfirmationDialog" parent="RootControl"]
+unique_name_in_owner = true
+title = "Confirm Part Purchase"
+size = Vector2i(360, 140)
+ok_button_text = "Buy & Install"

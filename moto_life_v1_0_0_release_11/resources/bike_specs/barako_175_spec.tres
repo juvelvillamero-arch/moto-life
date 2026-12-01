@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="MotorcycleSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/motorcycle_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "barako_175"
+display_name = "Batangas Barako 175"
+category = 3
+displacement_cc = 177.0
+transmission = 1
+dry_mass_kg = 128.0
+rider_mass_kg = 68.0
+wheelbase_m = 1.32
+front_axle_offset_z = -0.66
+rear_axle_offset_z = 0.66
+center_of_mass_offset = Vector3(0, -0.10, 0.03)
+wheel_radius_front_m = 0.295
+wheel_radius_rear_m = 0.295
+drag_area_cda = 0.52
+idle_rpm = 1450.0
+max_rpm = 8900.0
+peak_torque_nm = 15.8
+peak_torque_rpm = 5600.0
+cvt_engagement_rpm = 2600.0
+cvt_shift_rpm = 6500.0
+cvt_min_ratio = 0.82
+cvt_max_ratio = 2.45
+final_drive_ratio = 8.65
+manual_gear_ratios = PackedFloat32Array(2.65, 1.82, 1.38, 1.10, 0.92, 0.80)
+drivetrain_efficiency = 0.89
+front_rest_length_m = 0.37
+rear_rest_length_m = 0.35
+front_spring_stiffness = 14500.0
+rear_spring_stiffness = 17200.0
+front_damping_compression = 1500.0
+front_damping_rebound = 1900.0
+rear_damping_compression = 1700.0
+rear_damping_rebound = 2150.0
+tire_longitudinal_grip = 1.21
+tire_lateral_grip = 1.34
+front_brake_max_torque_nm = 720.0
+rear_brake_max_torque_nm = 480.0
+abs_equipped = false
+max_steer_angle_deg = 32.0
+high_speed_steer_deg = 8.0
+max_lean_angle_deg = 44.0
+crash_lean_angle_deg = 68.0
+lean_response_speed = 7.8
+wheelie_torque_multiplier = 1.32

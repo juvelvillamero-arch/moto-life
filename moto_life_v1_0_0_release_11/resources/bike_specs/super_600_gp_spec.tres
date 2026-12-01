@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="MotorcycleSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/motorcycle_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "super_600_gp"
+display_name = "Luzon 600RR Supersport"
+category = 4
+displacement_cc = 599.0
+transmission = 1
+dry_mass_kg = 168.0
+rider_mass_kg = 68.0
+wheelbase_m = 1.40
+front_axle_offset_z = -0.70
+rear_axle_offset_z = 0.70
+center_of_mass_offset = Vector3(0, -0.15, 0.01)
+wheel_radius_front_m = 0.300
+wheel_radius_rear_m = 0.300
+drag_area_cda = 0.29
+idle_rpm = 1600.0
+max_rpm = 15200.0
+peak_torque_nm = 61.5
+peak_torque_rpm = 12200.0
+cvt_engagement_rpm = 2800.0
+cvt_shift_rpm = 7000.0
+cvt_min_ratio = 0.82
+cvt_max_ratio = 2.45
+final_drive_ratio = 7.45
+manual_gear_ratios = PackedFloat32Array(2.58, 1.94, 1.55, 1.28, 1.09, 0.94)
+drivetrain_efficiency = 0.94
+front_rest_length_m = 0.32
+rear_rest_length_m = 0.30
+front_spring_stiffness = 19200.0
+rear_spring_stiffness = 21600.0
+front_damping_compression = 2050.0
+front_damping_rebound = 2500.0
+rear_damping_compression = 2250.0
+rear_damping_rebound = 2750.0
+tire_longitudinal_grip = 1.56
+tire_lateral_grip = 1.76
+front_brake_max_torque_nm = 1360.0
+rear_brake_max_torque_nm = 740.0
+abs_equipped = true
+max_steer_angle_deg = 25.0
+high_speed_steer_deg = 5.4
+max_lean_angle_deg = 58.0
+crash_lean_angle_deg = 75.0
+lean_response_speed = 10.6
+wheelie_torque_multiplier = 1.42

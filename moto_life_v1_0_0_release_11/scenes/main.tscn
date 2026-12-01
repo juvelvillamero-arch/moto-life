@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/test_road.tscn" id="1_road"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/kalye_125.tscn" id="2_bike"]
+[ext_resource type="Script" path="res://scripts/camera/motorcycle_camera.gd" id="3_cam"]
+[ext_resource type="PackedScene" path="res://scenes/ui/mobile_hud.tscn" id="4_hud"]
+
+[node name="Main" type="Node3D"]
+
+[node name="TestRoad" parent="." instance=ExtResource("1_road")]
+
+[node name="Kalye125" parent="." instance=ExtResource("2_bike")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0)
+
+[node name="CameraRig" type="Node3D" parent="."]
+script = ExtResource("3_cam")
+target_bike_path = NodePath("../Kalye125")
+first_person_anchor_path = NodePath("../Kalye125/VisualRoot/FirstPersonAnchor")
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 1.5, 3.6)
+current = true
+far = 850.0
+
+[node name="MobileHUD" parent="." instance=ExtResource("4_hud")]
+bike_path = NodePath("../Kalye125")
+camera_rig_path = NodePath("../CameraRig")

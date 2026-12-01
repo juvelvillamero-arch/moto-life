@@ -1,0 +1,327 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/mobile_hud.gd" id="1_hud"]
+
+[node name="MobileHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="HBoxContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 72.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="BikeLabel" type="Label" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "MOTO LIFE"
+vertical_alignment = 1
+
+[node name="GarageBtn" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(118, 48)
+layout_mode = 2
+text = "GARAGE"
+
+[node name="CameraBtn" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 48)
+layout_mode = 2
+text = "CAM: 3rd Chase"
+
+[node name="ResetBtn" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 48)
+layout_mode = 2
+text = "RESET"
+
+[node name="SettingsBtn" type="Button" parent="RootControl/TopBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(114, 48)
+layout_mode = 2
+text = "SETTINGS"
+
+[node name="StatusBanner" type="Label" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 84.0
+offset_right = 160.0
+offset_bottom = 120.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 22
+text = "WHEELIE"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TelemetryCluster" type="PanelContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -140.0
+offset_top = -142.0
+offset_right = 140.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="TelemetryVBox" type="VBoxContainer" parent="RootControl/TelemetryCluster"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SpeedRow" type="HBoxContainer" parent="RootControl/TelemetryCluster/TelemetryVBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="SpeedValue" type="Label" parent="RootControl/TelemetryCluster/TelemetryVBox/SpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 38
+text = "000"
+
+[node name="SpeedUnit" type="Label" parent="RootControl/TelemetryCluster/TelemetryVBox/SpeedRow"]
+layout_mode = 2
+text = "km/h"
+vertical_alignment = 2
+
+[node name="RPMBar" type="ProgressBar" parent="RootControl/TelemetryCluster/TelemetryVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+max_value = 8800.0
+value = 1650.0
+show_percentage = false
+
+[node name="MetricsRow" type="HBoxContainer" parent="RootControl/TelemetryCluster/TelemetryVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RPMValue" type="Label" parent="RootControl/TelemetryCluster/TelemetryVBox/MetricsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1650 RPM"
+
+[node name="LeanValue" type="Label" parent="RootControl/TelemetryCluster/TelemetryVBox/MetricsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "LEAN +00°"
+
+[node name="GearValue" type="Label" parent="RootControl/TelemetryCluster/TelemetryVBox/MetricsRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CVT 2.45"
+
+[node name="LeftControls" type="HBoxContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -132.0
+offset_right = 296.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="SteerLeftBtn" type="Button" parent="RootControl/LeftControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 104)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "LEFT"
+
+[node name="SteerRightBtn" type="Button" parent="RootControl/LeftControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 104)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "RIGHT"
+
+[node name="TiltCalibrateBtn" type="Button" parent="RootControl/LeftControls"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(168, 72)
+layout_mode = 2
+text = "ZERO TILT"
+
+[node name="RightControls" type="GridContainer" parent="RootControl"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -224.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="RearBrakeBtn" type="Button" parent="RootControl/RightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 86)
+layout_mode = 2
+text = "REAR BRAKE"
+
+[node name="WheelieBtn" type="Button" parent="RootControl/RightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 86)
+layout_mode = 2
+text = "LEAN BACK"
+
+[node name="FrontBrakeBtn" type="Button" parent="RootControl/RightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 98)
+layout_mode = 2
+text = "FRONT BRAKE"
+
+[node name="ThrottleBtn" type="Button" parent="RootControl/RightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 98)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "GAS"
+
+[node name="GearShiftBox" type="HBoxContainer" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -296.0
+offset_right = -24.0
+offset_bottom = -236.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="GearDownBtn" type="Button" parent="RootControl/GearShiftBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "GEAR -"
+
+[node name="GearUpBtn" type="Button" parent="RootControl/GearShiftBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "GEAR +"
+
+[node name="SettingsPanel" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -170.0
+offset_right = 210.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SettingsVBox" type="VBoxContainer" parent="RootControl/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Title" type="Label" parent="RootControl/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Riding & Graphics Settings"
+horizontal_alignment = 1
+
+[node name="GraphicsRow" type="HBoxContainer" parent="RootControl/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootControl/SettingsPanel/SettingsVBox/GraphicsRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Graphics Preset"
+
+[node name="GraphicsOption" type="OptionButton" parent="RootControl/SettingsPanel/SettingsVBox/GraphicsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 42)
+layout_mode = 2
+
+[node name="ControlRow" type="HBoxContainer" parent="RootControl/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootControl/SettingsPanel/SettingsVBox/ControlRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Steering Input"
+
+[node name="ControlOption" type="OptionButton" parent="RootControl/SettingsPanel/SettingsVBox/ControlRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 42)
+layout_mode = 2
+
+[node name="AssistRow" type="HBoxContainer" parent="RootControl/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootControl/SettingsPanel/SettingsVBox/AssistRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Handling Mode"
+
+[node name="AssistOption" type="OptionButton" parent="RootControl/SettingsPanel/SettingsVBox/AssistRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 42)
+layout_mode = 2
+
+[node name="CamRow" type="HBoxContainer" parent="RootControl/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootControl/SettingsPanel/SettingsVBox/CamRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Chase Cam Distance"
+
+[node name="CamDistSlider" type="HSlider" parent="RootControl/SettingsPanel/SettingsVBox/CamRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 32)
+layout_mode = 2
+min_value = 2.4
+max_value = 5.2
+step = 0.1
+value = 3.6
+
+[node name="CloseSettingsBtn" type="Button" parent="RootControl/SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+text = "Apply & Resume"

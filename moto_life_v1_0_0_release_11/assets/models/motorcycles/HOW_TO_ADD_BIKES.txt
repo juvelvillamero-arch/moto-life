@@ -1,0 +1,11 @@
+MOTO LIFE - Custom 3D Motorcycle Folder
+
+Put your Sketchfab .glb motorcycle models directly in this folder using these exact 5 names:
+- kalye_125.glb   (Manila Motors Kalye 125)
+- aero_155.glb    (Laguna Aero 155)
+- bullets_150.glb (Cavite Bullets R150)
+- mx_250.glb      (Cordillera MX 250)
+- gp_150.glb      (Subic GP 150R)
+
+Optional global fallback:
+- default_bike.glb (used for any bike slot that does not have its own <bike_id>.glb file)

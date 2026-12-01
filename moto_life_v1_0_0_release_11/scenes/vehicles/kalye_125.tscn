@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/physics/motorcycle_controller.gd" id="1_ctrl"]
+[ext_resource type="Resource" path="res://resources/bike_specs/kalye_125_spec.tres" id="2_spec"]
+[ext_resource type="Script" path="res://scripts/physics/modular_bike_builder.gd" id="3_mesh"]
+[ext_resource type="Script" path="res://scripts/audio/engine_audio_synth.gd" id="4_audio"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_chassis"]
+size = Vector3(0.38, 0.56, 1.38)
+
+[node name="Kalye125" type="RigidBody3D"]
+mass = 180.0
+can_sleep = false
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("1_ctrl")
+spec = ExtResource("2_spec")
+
+[node name="ChassisCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0.02)
+shape = SubResource("BoxShape3D_chassis")
+
+[node name="FrontWheelRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, -0.64)
+target_position = Vector3(0, -0.6, 0)
+
+[node name="RearWheelRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0.64)
+target_position = Vector3(0, -0.58, 0)
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="ModularBikeBuilder" type="Node3D" parent="VisualRoot"]
+script = ExtResource("3_mesh")
+
+[node name="FirstPersonAnchor" type="Node3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, -0.22)
+
+[node name="ExhaustAudio3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.32, 0.74)
+
+[node name="EngineAudioSynth" type="Node" parent="."]
+script = ExtResource("4_audio")
+player_path = NodePath("../ExhaustAudio3D")

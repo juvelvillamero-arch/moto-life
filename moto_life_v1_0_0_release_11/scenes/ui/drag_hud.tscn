@@ -1,0 +1,368 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/drag_hud.gd" id="1_dhud"]
+
+[node name="DragHUD" type="CanvasLayer"]
+script = ExtResource("1_dhud")
+
+[node name="RootControl" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LobbyPanel" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -310.0
+offset_top = -230.0
+offset_right = 310.0
+offset_bottom = 230.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LobbyVBox" type="VBoxContainer" parent="RootControl/LobbyPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="RootControl/LobbyPanel/LobbyVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "MOTO LIFE · Drag Racing Strip"
+horizontal_alignment = 1
+
+[node name="DistRow" type="HBoxContainer" parent="RootControl/LobbyPanel/LobbyVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootControl/LobbyPanel/LobbyVBox/DistRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Race Distance"
+
+[node name="DistanceOption" type="OptionButton" parent="RootControl/LobbyPanel/LobbyVBox/DistRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+
+[node name="AIRow" type="HBoxContainer" parent="RootControl/LobbyPanel/LobbyVBox"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootControl/LobbyPanel/LobbyVBox/AIRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "AI Opponent Class"
+
+[node name="AIOption" type="OptionButton" parent="RootControl/LobbyPanel/LobbyVBox/AIRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 44)
+layout_mode = 2
+
+[node name="RecordsText" type="RichTextLabel" parent="RootControl/LobbyPanel/LobbyVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "Loading records..."
+
+[node name="ActionsRow" type="HBoxContainer" parent="RootControl/LobbyPanel/LobbyVBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="BackGarageBtn" type="Button" parent="RootControl/LobbyPanel/LobbyVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back to Garage"
+
+[node name="StartRaceBtn" type="Button" parent="RootControl/LobbyPanel/LobbyVBox/ActionsRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "START DRAG RACE"
+
+[node name="RaceHUDRoot" type="Control" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopStripBar" type="HBoxContainer" parent="RootControl/RaceHUDRoot"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 20.0
+offset_top = 14.0
+offset_right = -20.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_constants/separation = 12
+
+[node name="DistanceLabel" type="Label" parent="RootControl/RaceHUDRoot/TopStripBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+text = "0 / 402 m"
+vertical_alignment = 1
+
+[node name="DistanceBar" type="ProgressBar" parent="RootControl/RaceHUDRoot/TopStripBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 402.0
+show_percentage = false
+
+[node name="TimerValue" type="Label" parent="RootControl/RaceHUDRoot/TopStripBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "0.000 s"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="CamBtn" type="Button" parent="RootControl/RaceHUDRoot/TopStripBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(136, 44)
+layout_mode = 2
+text = "CAM: 3rd Chase"
+
+[node name="AbortBtn" type="Button" parent="RootControl/RaceHUDRoot/TopStripBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 44)
+layout_mode = 2
+text = "EXIT"
+
+[node name="TreeBanner" type="Label" parent="RootControl/RaceHUDRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -280.0
+offset_top = 74.0
+offset_right = 280.0
+offset_bottom = 114.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 22
+text = "HOLD BRAKE — WAIT FOR GREEN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TelemetryBox" type="PanelContainer" parent="RootControl/RaceHUDRoot"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -135.0
+offset_top = -136.0
+offset_right = 135.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/RaceHUDRoot/TelemetryBox"]
+layout_mode = 2
+
+[node name="SpeedValue" type="Label" parent="RootControl/RaceHUDRoot/TelemetryBox/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "000"
+horizontal_alignment = 1
+
+[node name="RPMBar" type="ProgressBar" parent="RootControl/RaceHUDRoot/TelemetryBox/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+max_value = 9500.0
+show_percentage = false
+
+[node name="Row" type="HBoxContainer" parent="RootControl/RaceHUDRoot/TelemetryBox/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 16
+
+[node name="RPMValue" type="Label" parent="RootControl/RaceHUDRoot/TelemetryBox/VBox/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "1650 RPM"
+
+[node name="GearValue" type="Label" parent="RootControl/RaceHUDRoot/TelemetryBox/VBox/Row"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "CVT 2.45"
+
+[node name="LeftControls" type="HBoxContainer" parent="RootControl/RaceHUDRoot"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -132.0
+offset_right = 296.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="SteerLeftBtn" type="Button" parent="RootControl/RaceHUDRoot/LeftControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 104)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "LEFT"
+
+[node name="SteerRightBtn" type="Button" parent="RootControl/RaceHUDRoot/LeftControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 104)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "RIGHT"
+
+[node name="RightControls" type="GridContainer" parent="RootControl/RaceHUDRoot"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -224.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="RearBrakeBtn" type="Button" parent="RootControl/RaceHUDRoot/RightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 86)
+layout_mode = 2
+text = "REAR BRAKE"
+
+[node name="WheelieBtn" type="Button" parent="RootControl/RaceHUDRoot/RightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 86)
+layout_mode = 2
+text = "LEAN BACK"
+
+[node name="FrontBrakeBtn" type="Button" parent="RootControl/RaceHUDRoot/RightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 98)
+layout_mode = 2
+text = "FRONT BRAKE"
+
+[node name="ThrottleBtn" type="Button" parent="RootControl/RaceHUDRoot/RightControls"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 98)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "GAS"
+
+[node name="GearShiftBox" type="HBoxContainer" parent="RootControl/RaceHUDRoot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -310.0
+offset_top = -296.0
+offset_right = -24.0
+offset_bottom = -236.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 12
+
+[node name="GearDownBtn" type="Button" parent="RootControl/RaceHUDRoot/GearShiftBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "GEAR -"
+
+[node name="GearUpBtn" type="Button" parent="RootControl/RaceHUDRoot/GearShiftBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "GEAR +"
+
+[node name="ResultsPanel" type="PanelContainer" parent="RootControl"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -200.0
+offset_right = 260.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="RootControl/ResultsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ResultsTitle" type="Label" parent="RootControl/ResultsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "VICTORY!"
+horizontal_alignment = 1
+
+[node name="ResultsBody" type="RichTextLabel" parent="RootControl/ResultsPanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "..."
+
+[node name="BtnRow" type="HBoxContainer" parent="RootControl/ResultsPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ResultsGarageBtn" type="Button" parent="RootControl/ResultsPanel/VBox/BtnRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tune in Garage"
+
+[node name="ChangeSetupBtn" type="Button" parent="RootControl/ResultsPanel/VBox/BtnRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Distance / AI"
+
+[node name="RaceAgainBtn" type="Button" parent="RootControl/ResultsPanel/VBox/BtnRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Race Again"

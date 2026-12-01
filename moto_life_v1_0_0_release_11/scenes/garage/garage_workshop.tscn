@@ -1,0 +1,106 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/garage/garage_workshop.gd" id="1_gw"]
+[ext_resource type="Script" path="res://scripts/physics/modular_bike_builder.gd" id="2_builder"]
+[ext_resource type="Script" path="res://scripts/audio/engine_audio_synth.gd" id="3_audio"]
+[ext_resource type="PackedScene" path="res://scenes/ui/garage_ui.tscn" id="4_ui"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_studio"]
+sky_top_color = Color(0.14, 0.20, 0.30, 1)
+sky_horizon_color = Color(0.32, 0.40, 0.52, 1)
+ground_bottom_color = Color(0.05, 0.06, 0.08, 1)
+ground_horizon_color = Color(0.16, 0.19, 0.24, 1)
+
+[sub_resource type="Sky" id="Sky_studio"]
+sky_material = SubResource("ProceduralSkyMaterial_studio")
+
+[sub_resource type="Environment" id="Environment_garage"]
+background_mode = 2
+sky = SubResource("Sky_studio")
+ambient_light_source = 2
+ambient_light_color = Color(0.86, 0.91, 0.98, 1)
+ambient_light_energy = 0.68
+reflected_light_source = 2
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.52
+glow_bloom = 0.18
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.09, 0.10, 0.12, 1)
+roughness = 0.72
+
+[sub_resource type="BoxMesh" id="BoxMesh_floor"]
+size = Vector3(16, 0.2, 16)
+
+[sub_resource type="StandardMaterial3D" id="Mat_turntable"]
+albedo_color = Color(0.14, 0.16, 0.20, 1)
+metallic = 0.58
+roughness = 0.28
+
+[sub_resource type="CylinderMesh" id="CylMesh_turntable"]
+top_radius = 1.48
+bottom_radius = 1.56
+height = 0.08
+radial_segments = 40
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall"]
+size = Vector3(14, 5, 0.3)
+
+[node name="GarageWorkshop" type="Node3D"]
+script = ExtResource("1_gw")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_garage")
+
+[node name="WorkshopSpotLight" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.34202, 0.939693, 0, -0.939693, 0.34202, 0, 3.85, 1.55)
+light_color = Color(1, 0.97, 0.92, 1)
+light_energy = 6.2
+spot_range = 11.0
+spot_angle = 52.0
+shadow_enabled = true
+
+[node name="RimLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, 0.25, -0.433013, 0, 0.866025, 0.5, 0.5, 0.433013, -0.75, 0, 3, -3)
+light_color = Color(0.55, 0.78, 1, 1)
+light_energy = 0.95
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+material_override = SubResource("Mat_floor")
+mesh = SubResource("BoxMesh_floor")
+
+[node name="Turntable" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("Mat_turntable")
+mesh = SubResource("CylMesh_turntable")
+
+[node name="BackWall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.5, -4.5)
+material_override = SubResource("Mat_floor")
+mesh = SubResource("BoxMesh_wall")
+
+[node name="BikeMount" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+
+[node name="ModularBikeBuilder" type="Node3D" parent="BikeMount"]
+script = ExtResource("2_builder")
+
+[node name="OrbitPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+
+[node name="Camera3D" type="Camera3D" parent="OrbitPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.65)
+current = true
+fov = 52.0
+
+[node name="ExhaustAudio3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.35, 0.7)
+
+[node name="EngineAudioSynth" type="Node" parent="."]
+script = ExtResource("3_audio")
+player_path = NodePath("../ExhaustAudio3D")
+
+[node name="GarageUI" parent="." instance=ExtResource("4_ui")]
+workshop_path = NodePath("..")

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="MotorcycleSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/motorcycle_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "ninja_250_4"
+display_name = "Batangas ZX-25R Quad"
+category = 4
+displacement_cc = 249.8
+transmission = 1
+dry_mass_kg = 152.0
+rider_mass_kg = 68.0
+wheelbase_m = 1.38
+front_axle_offset_z = -0.69
+rear_axle_offset_z = 0.69
+center_of_mass_offset = Vector3(0, -0.15, 0.02)
+wheel_radius_front_m = 0.295
+wheel_radius_rear_m = 0.295
+drag_area_cda = 0.31
+idle_rpm = 1900.0
+max_rpm = 17000.0
+peak_torque_nm = 22.8
+peak_torque_rpm = 14500.0
+cvt_engagement_rpm = 2800.0
+cvt_shift_rpm = 7000.0
+cvt_min_ratio = 0.82
+cvt_max_ratio = 2.45
+final_drive_ratio = 9.85
+manual_gear_ratios = PackedFloat32Array(2.65, 1.98, 1.56, 1.29, 1.10, 0.96)
+drivetrain_efficiency = 0.93
+front_rest_length_m = 0.33
+rear_rest_length_m = 0.31
+front_spring_stiffness = 18000.0
+rear_spring_stiffness = 20200.0
+front_damping_compression = 1900.0
+front_damping_rebound = 2350.0
+rear_damping_compression = 2100.0
+rear_damping_rebound = 2600.0
+tire_longitudinal_grip = 1.48
+tire_lateral_grip = 1.68
+front_brake_max_torque_nm = 1160.0
+rear_brake_max_torque_nm = 640.0
+abs_equipped = true
+max_steer_angle_deg = 26.0
+high_speed_steer_deg = 5.8
+max_lean_angle_deg = 57.0
+crash_lean_angle_deg = 74.0
+lean_response_speed = 10.2
+wheelie_torque_multiplier = 1.26

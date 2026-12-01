@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="MotorcycleSpec" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/motorcycle_spec.gd" id="1_spec"]
+
+[resource]
+script = ExtResource("1_spec")
+id = "mx_250"
+display_name = "Cordillera MX 250"
+category = 5
+displacement_cc = 249.4
+transmission = 1
+dry_mass_kg = 104.0
+rider_mass_kg = 68.0
+wheelbase_m = 1.46
+front_axle_offset_z = -0.74
+rear_axle_offset_z = 0.72
+center_of_mass_offset = Vector3(0, -0.06, 0.04)
+wheel_radius_front_m = 0.33
+wheel_radius_rear_m = 0.305
+drag_area_cda = 0.56
+idle_rpm = 1750.0
+max_rpm = 11200.0
+peak_torque_nm = 23.5
+peak_torque_rpm = 7800.0
+cvt_engagement_rpm = 2800.0
+cvt_shift_rpm = 7000.0
+cvt_min_ratio = 0.82
+cvt_max_ratio = 2.45
+final_drive_ratio = 10.65
+manual_gear_ratios = PackedFloat32Array(2.64, 1.94, 1.50, 1.24, 1.04, 0.91)
+drivetrain_efficiency = 0.90
+front_rest_length_m = 0.48
+rear_rest_length_m = 0.46
+front_spring_stiffness = 15600.0
+rear_spring_stiffness = 17400.0
+front_damping_compression = 1750.0
+front_damping_rebound = 2350.0
+rear_damping_compression = 2050.0
+rear_damping_rebound = 2250.0
+tire_longitudinal_grip = 1.42
+tire_lateral_grip = 1.52
+front_brake_max_torque_nm = 690.0
+rear_brake_max_torque_nm = 540.0
+abs_equipped = false
+max_steer_angle_deg = 33.0
+high_speed_steer_deg = 10.5
+max_lean_angle_deg = 50.0
+crash_lean_angle_deg = 72.0
+lean_response_speed = 9.5
+wheelie_torque_multiplier = 1.55
